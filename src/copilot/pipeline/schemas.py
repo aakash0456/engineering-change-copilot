@@ -13,4 +13,3 @@ class ChangeRequest(BaseModel):
     changes: list[Change]
     missing_info: list[str] = []
     questions_for_customer: list[str] = []
-
