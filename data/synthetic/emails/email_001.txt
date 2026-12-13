@@ -1,0 +1,10 @@
+Subject: Change request for FS-200
+
+Hi team,
+
+We need to change the shaft length on part FS-200 from 12 inches to 14 inches.
+Please also switch the finish to black oxide.
+
+Thanks,
+John Miller
+Acme Robotics

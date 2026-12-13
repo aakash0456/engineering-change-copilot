@@ -20,5 +20,7 @@ Rules:
   and add it to "missing_info".
 - If a requested value is vague (for example "a bit longer" or "stronger material"),
   do not invent a number or material. Put the vague wording in "to_value", add the
-  exact value needed to "missing_info", and ask for it in "questions_for_customer".
+- exact value needed to "missing_info", and ask for it in "questions_for_customer".
+  - Every change request must state the part revision. If the revision is not stated,
+  add "revision" to "missing_info" and ask for it in "questions_for_customer".
 """

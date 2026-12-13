@@ -13,14 +13,10 @@ def extract_change_request(email_text: str, client) -> ChangeRequest:
 
 
 if __name__ == "__main__":
-    from copilot.llm.client import FakeLLMClient
+    from pathlib import Path
 
-    fake = FakeLLMClient(
-        '{"customer": "Acme", "part_number": "FS-200", '
-        '"changes": [{"field": "length", "from_value": "12 in", "to_value": "14 in"}], '
-        '"missing_info": ["revision"], '
-        '"questions_for_customer": ["Which revision of FS-200 do you mean?"]}'
-    )
-    result = extract_change_request("any email text", fake)
-    print(result)
-    print(result.changes[0].to_value)
+    from copilot.llm.client import GroqClient
+
+    email = Path("data/synthetic/emails/email_001.txt").read_text()
+    result = extract_change_request(email, GroqClient())
+    print(result.model_dump_json(indent=2))
