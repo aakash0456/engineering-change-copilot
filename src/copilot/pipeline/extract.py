@@ -1,15 +1,26 @@
 from copilot.pipeline.prompts import EXTRACTION_SYSTEM_PROMPT
 from copilot.pipeline.schemas import ChangeRequest
+from pydantic import ValidationError
+
+MAX_ATTEMPTS = 3
 
 
 def extract_change_request(email_text: str, client) -> ChangeRequest:
     """Extract a structured change request from a customer email using an LLM client."""
-    raw = client.complete(
-        EXTRACTION_SYSTEM_PROMPT, email_text
-    )  # blank 1 and 2: which prompt, which message?
-    return ChangeRequest.model_validate_json(
-        raw
-    )  # ✅         # blank 3: the Pydantic method from my last message
+    last_error = None
+    for attempt in range(MAX_ATTEMPTS):
+        raw = client.complete(
+            EXTRACTION_SYSTEM_PROMPT, email_text
+        )  # blank 1 and 2: which prompt, which message?
+        try:
+            return ChangeRequest.model_validate_json(
+                raw
+            )  # ✅         # blank 3: the Pydantic method from my last message
+
+        except ValidationError as error:
+            last_error = error
+
+    raise last_error
 
 
 if __name__ == "__main__":

@@ -42,6 +42,19 @@ class FakeLLMClient:
         return self.response
 
 
+class ScriptedLLMClient:
+    """Returns a list of responses in order, one per call. Used to test retries."""
+
+    def __init__(self, responses: list[str]):
+        self.responses = responses  # the script card
+        self.calls = 0
+
+    def complete(self, system_prompt: str, user_message: str) -> str:
+        response = self.responses[self.calls]  # pick the line for this call
+        self.calls += 1  # one more call done
+        return response
+
+
 if __name__ == "__main__":
     client = GroqClient()
     print(

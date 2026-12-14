@@ -35,3 +35,24 @@ def test_extract_broken_json_raises():
 
     with pytest.raises(ValidationError):
         extract_change_request("any email", fake)
+
+
+from copilot.llm.client import FakeLLMClient, ScriptedLLMClient  # update this import
+
+
+def test_extract_retries_after_bad_json():
+    client = ScriptedLLMClient(["not json at all", VALID_RESPONSE])
+
+    result = extract_change_request("any email", client)
+
+    assert result.part_number == "FS-200"
+    assert client.calls == 2  # failed once, succeeded on the 2nd try
+
+
+def test_extract_gives_up_after_max_attempts():
+    client = ScriptedLLMClient(["bad", "bad", "bad"])
+
+    with pytest.raises(ValidationError):
+        extract_change_request("any email", client)
+
+    assert client.calls == 3  # tried exactly MAX_ATTEMPTS times
