@@ -28,6 +28,8 @@ if __name__ == "__main__":
 
     from copilot.llm.client import GroqClient
 
-    email = Path("data/synthetic/emails/email_001.txt").read_text()
-    result = extract_change_request(email, GroqClient())
-    print(result.model_dump_json(indent=2))
+    client = GroqClient()
+    for path in sorted(Path("data/synthetic/emails").glob("*.txt")):
+        print(f"\n===== {path.name} =====")
+        result = extract_change_request(path.read_text(), client)
+        print(result.model_dump_json(indent=2))
